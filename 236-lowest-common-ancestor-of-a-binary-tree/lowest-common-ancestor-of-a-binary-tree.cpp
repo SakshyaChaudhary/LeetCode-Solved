@@ -15,9 +15,9 @@ public:
         getPath(root,p,pPath);
         getPath(root,q,qPath);
         int size=(pPath.size()>qPath.size())?qPath.size():pPath.size();
-        TreeNode* out=0;
+        TreeNode* out=NULL;
         for(int i=0;i<size;i++){
-            if(pPath[i]->val!=qPath[i]->val){
+            if(pPath[i]!=qPath[i]){
                 break;
             }
             out=pPath[i];
