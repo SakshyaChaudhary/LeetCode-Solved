@@ -10,32 +10,18 @@
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q){
-        vector<TreeNode*> pPath;
-        vector<TreeNode*> qPath;
-        getPath(root,p,pPath);
-        getPath(root,q,qPath);
-        int size=(pPath.size()>qPath.size())?qPath.size():pPath.size();
-        TreeNode* out=NULL;
-        for(int i=0;i<size;i++){
-            if(pPath[i]!=qPath[i]){
-                break;
-            }
-            out=pPath[i];
-        }
-        return out;        
-    }
-    bool getPath(TreeNode* root, TreeNode* Node, vector<TreeNode*> &Path){
         if(root==NULL){
-            return false;
+            return NULL;
         }
-        Path.push_back(root);
-        if(root->val==Node->val){
-            return true;
+        if(root==p || root==q){
+            return root;
         }
-        bool out=getPath(root->left,Node,Path) || getPath(root->right,Node,Path);
-        if(!out){
-            Path.pop_back();
+
+        TreeNode* leftLCA=lowestCommonAncestor(root->left,p,q);
+        TreeNode* rightLCA=lowestCommonAncestor( root->right,p,q);
+        if(leftLCA!=NULL && rightLCA!=NULL){
+            return root;
         }
-        return out;
+        return leftLCA==NULL?rightLCA:leftLCA;
     }
 };
