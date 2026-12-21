@@ -12,25 +12,17 @@
 class Solution {
 public:
     TreeNode* searchBST(TreeNode* root, int val) {
-        TreeNode* subRoot=NULL;
-        search(root,val,subRoot);
-        return subRoot;        
-    }
-    TreeNode* search(TreeNode* root, int val,TreeNode* &subRoot){
         if(root==NULL){
             return NULL;
         }
         if(root->val==val){
-            subRoot=root;
             return root;
         }
         if(root->val>val){
-            search(root->left,val,subRoot);
+            return searchBST(root->left,val);
         }
         else{
-            search(root->right,val,subRoot);
-
+            return searchBST(root->right,val);
         }
-        return NULL;
     }
 };
