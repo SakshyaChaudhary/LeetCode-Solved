@@ -15,14 +15,14 @@ public:
         return BST(nums,0,nums.size());
         
     }
-    TreeNode* BST(vector<int>& nums,int min,int max){
-        if(min==max){
+    TreeNode* BST(vector<int>& nums,int start,int end){
+        if(start==end){
             return NULL;
         }
-        int mid=(min+max)/2;
+        int mid=(start+end)/2;
         TreeNode* Node=new TreeNode(nums[mid]);
-        Node->left=BST(nums,min,mid);
-        Node->right=BST(nums,mid+1,max);
+        Node->left=BST(nums,start,mid);
+        Node->right=BST(nums,mid+1,end);
         return Node;
     }
 };
